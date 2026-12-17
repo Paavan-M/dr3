@@ -4,7 +4,7 @@ DR3 turns one drone video, or a set of overlapping photos, into a 3D model. It t
 
 **Live viewer:** https://paavan-m.github.io/dr3/
 
-![The front page, a glass tower, a burned neighbourhood's disaster map and a rubble street](docs/screenshots.jpg)
+![The front page, its confidence step, and a rubble street as photo texture and as a disaster map](docs/screenshots.jpg)
 
 ## What it does
 

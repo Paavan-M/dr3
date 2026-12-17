@@ -22,7 +22,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 box.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0f0f10);
+scene.background = new THREE.Color(0x0b0d14);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 2.5));
 const camera = new THREE.PerspectiveCamera(50, 1, 0.005, 50);
 const controls = new OrbitControls(camera, renderer.domElement);

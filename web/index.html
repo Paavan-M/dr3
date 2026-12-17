@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DR3 · Disaster sites in 3D</title>
+  <title>DR3 · Reconstruction</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
@@ -20,50 +20,54 @@
     <a href="#app" class="btn-quiet">Try it</a>
   </nav>
 
-  <!-- Scroll story: the best disaster flight on this computer, point by point -->
+  <!-- Scroll story: an illustrated sample building, drawn in code -->
   <section class="story" id="story">
     <div class="stage">
       <div id="scene"></div>
+
       <div class="hud" id="hud" aria-hidden="true">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-        <span class="tele" id="tele"></span>
+        <span class="rec"><b></b>REC 00:00:41</span>
+        <span class="tele">ALT 38 m · SPD 4.2 m/s · 4K 60</span>
+        <span class="cross"></span>
       </div>
 
       <div class="steps">
         <article class="step on" data-from="0">
-          <h1>Drone footage in, disaster map out</h1>
-          <p>DR3 rebuilds the site from one video or a set of photos, then marks rubble, people and places to land</p>
+          <h1>Turn one drone flight into a 3D model you can check</h1>
+          <p>DR3 rebuilds the scene from video frames, scores every point, and tells you where to fly again</p>
           <div class="cta">
-            <a href="#app" class="btn">Open the 3D viewer</a>
-            <span class="link">Scroll to see it being built</span>
+            <a href="#app" class="btn">Try it on a video</a>
+            <span class="link">Scroll to see how it works</span>
           </div>
         </article>
-        <article class="step" data-from="0.2">
+        <article class="step" data-from="0.3">
           <span class="num">01</span>
           <h2>Frames become points</h2>
-          <p>The same corners are found in many frames, and each one is placed in 3D from where the drone saw it</p>
+          <p>The same corners are matched across 120 frames, and each one is placed in 3D from where the drone saw it</p>
         </article>
-        <article class="step" data-from="0.48">
+        <article class="step" data-from="0.55">
           <span class="num">02</span>
           <h2>Every point gets a score</h2>
-          <p>Green was seen sharply from many angles. Red was guessed from too little, so DR3 tells you to fly there again</p>
+          <p>Green was seen sharply from many angles. Red was guessed from too little, like glass and the side the drone never filmed</p>
         </article>
-        <article class="step" data-from="0.74">
+        <article class="step" data-from="0.78">
           <span class="num">03</span>
-          <h2>Rubble stands out</h2>
-          <p>The roughest quarter of the site turns red. Flat, clear ground away from people is offered as a landing spot</p>
+          <h2>Fly back to the red parts</h2>
+          <p>DR3 plans a short return flight over the weak side and exports it as KML for the drone app</p>
         </article>
       </div>
 
       <div class="rail" id="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="legend scene-legend" id="scene-legend"><span>Unsure</span><i></i><span>Sure</span></div>
+      <span class="caption">Illustration of a sample building</span>
     </div>
   </section>
 
   <section class="app" id="app">
     <header>
-      <h2 class="app-title" id="flight-title">Try it on your own flight</h2>
-      <p class="flight-meta" id="flight-meta"></p>
+      <h2 class="app-title">Try it on your own flight</h2>
+      <p class="flight-name"><span id="flight-title"></span> <span class="flight-meta" id="flight-meta"></span></p>
     </header>
 
     <main>
@@ -106,7 +110,6 @@
 
       <section class="viewer" aria-label="3D viewer">
         <div id="canvas"></div>
-        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
         <div class="tabs" id="tabs"></div>
         <button class="replay" id="replay" hidden>Replay flight</button>
         <p class="view-note" id="view-note" role="status"></p>
