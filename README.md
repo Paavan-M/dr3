@@ -56,10 +56,10 @@ python run_pipeline.py --photos my_photos --kind 3d --mode full
 python run_pipeline.py --flight data/flight --validate
 ```
 
-| Mode | Time for a short clip | Rubble street score |
-|---|---|---|
-| Fast | about 20 minutes | 0.54 Fair (33 frames) |
-| Full | about 1 hour | 0.76 Good (77 frames) |
+| Mode | Time for a short clip | Rubble street | Glass tower |
+|---|---|---|---|
+| Fast | 20 to 30 minutes | 0.54 Fair (33 frames) | 0.43 Poor (70 frames) |
+| Full | about 1 hour | 0.76 Good (77 frames) | 0.53 Fair (140 frames) |
 
 ## Put your own models online
 

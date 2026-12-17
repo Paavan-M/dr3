@@ -81,9 +81,12 @@
             <label><input type="radio" name="kind" value="3d" checked><span><b>Any site</b><small>3D model and quality check</small></span></label>
             <label><input type="radio" name="kind" value="disaster"><span><b>Disaster site</b><small>Also people, debris and landing spots</small></span></label>
           </fieldset>
+          <fieldset class="kinds">
+            <legend>How long can you wait</legend>
+            <label><input type="radio" name="mode" value="fast" checked><span><b>Fast, 20 to 30 minutes</b><small>Rougher model, lower score</small></span></label>
+            <label><input type="radio" name="mode" value="full"><span><b>Full, about 1 hour</b><small>Best model and score</small></span></label>
+          </fieldset>
           <div class="row">
-            <label><input type="radio" name="mode" value="fast" checked> Fast, 20 min</label>
-            <label><input type="radio" name="mode" value="full"> Full, 1 hour</label>
             <button id="start" disabled>Reconstruct</button>
           </div>
           <progress id="progress" max="7" value="0" hidden></progress>
