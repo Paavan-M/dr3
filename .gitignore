@@ -1,0 +1,13 @@
+# big or personal files stay on this computer
+data/
+.venv/
+__pycache__/
+*.pt
+*.log
+dr3_for_colab.zip
+# old experiments, replaced by dr3/
+phase1.ipynb
+zones.py
+# own study notes
+docs/PROJECT_GUIDE.*
+docs/LINKEDIN_POST.*

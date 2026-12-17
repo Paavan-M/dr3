@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DR3 · Disaster sites in 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <nav class="top">
+    <a href="#story" class="mark">DR3</a>
+    <a href="#story">How it works</a>
+    <a href="#app" class="btn-quiet">Try it</a>
+  </nav>
+
+  <!-- Scroll story: the best disaster flight on this computer, point by point -->
+  <section class="story" id="story">
+    <div class="stage">
+      <div id="scene"></div>
+      <div class="hud" id="hud" aria-hidden="true">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <span class="tele" id="tele"></span>
+      </div>
+
+      <div class="steps">
+        <article class="step on" data-from="0">
+          <h1>Drone footage in, disaster map out</h1>
+          <p>DR3 rebuilds the site from one video or a set of photos, then marks rubble, people and places to land</p>
+          <div class="cta">
+            <a href="#app" class="btn">Open the 3D viewer</a>
+            <span class="link">Scroll to see it being built</span>
+          </div>
+        </article>
+        <article class="step" data-from="0.2">
+          <span class="num">01</span>
+          <h2>Frames become points</h2>
+          <p>The same corners are found in many frames, and each one is placed in 3D from where the drone saw it</p>
+        </article>
+        <article class="step" data-from="0.48">
+          <span class="num">02</span>
+          <h2>Every point gets a score</h2>
+          <p>Green was seen sharply from many angles. Red was guessed from too little, so DR3 tells you to fly there again</p>
+        </article>
+        <article class="step" data-from="0.74">
+          <span class="num">03</span>
+          <h2>Rubble stands out</h2>
+          <p>The roughest quarter of the site turns red. Flat, clear ground away from people is offered as a landing spot</p>
+        </article>
+      </div>
+
+      <div class="rail" id="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="legend scene-legend" id="scene-legend"><span>Unsure</span><i></i><span>Sure</span></div>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <header>
+      <h2 class="app-title" id="flight-title">Try it on your own flight</h2>
+      <p class="flight-meta" id="flight-meta"></p>
+    </header>
+
+    <main>
+      <aside>
+        <section id="new-flight">
+          <h3>New flight</h3>
+          <label class="drop">
+            <input type="file" id="video" accept="video/*,.mkv,image/jpeg,image/png,.srt" multiple>
+            <span id="file-label">Choose a video or photos</span>
+            <small>One video, or 5 or more overlapping photos</small>
+          </label>
+          <input type="text" id="name" maxlength="40" placeholder="Name, like River bridge" aria-label="Flight name">
+          <fieldset class="kinds">
+            <legend>What does it show</legend>
+            <label><input type="radio" name="kind" value="3d" checked><span><b>Any site</b><small>3D model and quality check</small></span></label>
+            <label><input type="radio" name="kind" value="disaster"><span><b>Disaster site</b><small>Also people, debris and landing spots</small></span></label>
+          </fieldset>
+          <div class="row">
+            <label><input type="radio" name="mode" value="fast" checked> Fast, 20 min</label>
+            <label><input type="radio" name="mode" value="full"> Full, 1 hour</label>
+            <button id="start" disabled>Reconstruct</button>
+          </div>
+          <progress id="progress" max="7" value="0" hidden></progress>
+          <p id="status" role="status">No job running</p>
+        </section>
+
+        <section id="flights" hidden></section>
+
+        <section id="report-box" hidden>
+          <h3>Quality</h3>
+          <div class="grade-row"><span id="grade" class="grade"></span><span id="overall" class="overall"></span></div>
+          <div class="cov" id="cov"></div>
+          <p class="cov-key" id="cov-key"></p>
+          <dl id="report"></dl>
+        </section>
+      </aside>
+
+      <section class="viewer" aria-label="3D viewer">
+        <div id="canvas"></div>
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <div class="tabs" id="tabs"></div>
+        <button class="replay" id="replay" hidden>Replay flight</button>
+        <p class="view-note" id="view-note" role="status"></p>
+        <div class="legend" id="legend" hidden><span>Unsure</span><i></i><span>Sure</span></div>
+        <div class="legend zone-legend" id="zone-legend" hidden>
+          <span><b style="background:#e5484d"></b>Danger</span>
+          <span><b style="background:#c45cff"></b>People at risk</span>
+          <span><b style="background:#4cc38a"></b>Safe landing</span>
+          <span><b style="background:#f0a73a"></b>Person</span>
+        </div>
+        <p class="empty" id="empty">Pick a flight or upload a video to see its model here</p>
+      </section>
+
+      <section class="plan" id="plan-box" hidden>
+        <h3>Where to fly again</h3>
+        <table>
+          <thead><tr><th>#</th><th>Points</th><th>Confidence</th><th>Problem</th><th>What to do</th></tr></thead>
+          <tbody id="plan"></tbody>
+        </table>
+      </section>
+    </main>
+  </section>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="intro.js"></script>
+</body>
+</html>

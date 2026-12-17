@@ -1,0 +1,1 @@
+{"images_used":86,"sparse_points":62111,"dense_points":563051,"mean_reprojection_error_px":0.36,"mean_track_length":8.07,"median_triangulation_angle_deg":5.62,"mean_confidence":0.65,"reliable_points_pct":39.8,"coverage_good_pct":45.7,"coverage_weak_pct":43.1,"coverage_poor_pct":11.2,"gps_alignment_error_m":null,"recapture_targets":10,"overall_quality":0.554,"grade":"Fair"}

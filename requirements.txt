@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+opencv-python
+pycolmap>=4.2
+open3d
+matplotlib
+plotly
+ultralytics
+lap
+fastapi
+uvicorn
+python-multipart
+httpx2
