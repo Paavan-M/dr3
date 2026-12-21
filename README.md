@@ -76,4 +76,4 @@ python run_pipeline.py --flight data/flight --validate
 
 ## Built with
 
-Python, pycolmap (COLMAP), OpenMVS, Open3D, Ultralytics YOLO11, FastAPI and three.js.
+Python, pycolmap (COLMAP), OpenMVS, Open3D, Ultralytics YOLO11, FastAPI and three.js.    
